@@ -120,11 +120,11 @@ export const consultaLogin = async (req, res) => {
   }
 }
 
-// Configuración del transportador de Nodemailer (debes adaptarlo a tu servicio de correo)
+
 const transporter = nodemailer.createTransport({
-    service: 'gmail', // O el servicio que uses (Outlook, Mailgun, etc.)
+    service: 'gmail', 
     auth: {
-        user: 'silvaivan280@gmail.com', // Email del administrador/sistema
+        user: 'silvaivan280@gmail.com',
         pass: 'etaijpefxpthnukw' 
     }
 });
@@ -134,15 +134,9 @@ export const olvidoContrasena = async (req, res) => {
 
     try {
         const usuario = await Usuario.findOne({ email });
-
-        // Es crucial devolver un mensaje genérico por motivos de seguridad, 
-        // para que no se sepa si el email existe o no.
         if (!usuario) {
             return res.status(200).json({ mensaje: "Proceso de recuperación iniciado." });
         }
-        
-        // --- Lógica para Notificar al Administrador ---
-        
         const mailOptions = {
             from: 'Sistema de Aulas Virtuales <silvaivan280@gmail.com>',
             to: 'silvaivan280@gmail.com', // Email del administrador
@@ -153,14 +147,10 @@ export const olvidoContrasena = async (req, res) => {
                 <p>Por favor, contacta al usuario para verificar su identidad y proceder con el cambio.</p>
             `
         };
-
-        // 2. Envío del correo
         await transporter.sendMail(mailOptions);
-
         res.status(200).json({
             mensaje: "Solicitud enviada al administrador.",
         });
-
     } catch (error) {
         console.error(error);
         res.status(500).json({
@@ -168,6 +158,3 @@ export const olvidoContrasena = async (req, res) => {
         });
     }
 };
-
-// Asegúrate de agregar la ruta en tu archivo de rutas (ej: router.js):
-// 
